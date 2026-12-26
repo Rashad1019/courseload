@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Courseload — Learning Base</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b0d11'/><rect x='8' y='8' width='16' height='16' rx='3' fill='%237ddec8'/></svg>">
+  <style>
+    :root {
+      --bg: #0b0d11;
+      --bg-elev: #12161d;
+      --bg-card: #171c25;
+      --bg-soft: #1d2430;
+      --line: #2c3646;
+      --text: #eef2f6;
+      --muted: #a7b1be;
+      --faint: #7d8896;
+      --accent: #7ddec8;
+      --accent-dim: #1c3d38;
+      --amber: #f0c36a;
+      --amber-dim: #3d3118;
+      --rose: #f08a8a;
+      --rose-dim: #3d1f22;
+      --ok: #8fd19e;
+      --lock: #6d7784;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+      --radius: 16px;
+      --max: 980px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1200px 500px at 10% -10%, rgba(125, 222, 200, 0.08), transparent 50%),
+        radial-gradient(900px 400px at 100% 0%, rgba(240, 195, 106, 0.06), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      font-size: 16px;
+    }
+
+    a { color: var(--accent); }
+    a:hover { color: #b6f3e4; }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 28px));
+      margin: 0 auto;
+      padding: 20px 0 72px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 13, 17, 0.88);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      width: min(var(--max), calc(100% - 28px));
+      margin: 0 auto;
+      padding: 12px 0;
+      display: grid;
+      gap: 10px;
+    }
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .brand span { color: var(--accent); }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-dim);
+      color: var(--accent);
+      border: 1px solid #2f6a5e;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+      font-weight: 650;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    .bar {
+      height: 10px;
+      background: #222a36;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .bar > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4fb8a4, var(--accent));
+      transition: width 0.25s ease;
+    }
+
+    h1, h2, h3, h4 { line-height: 1.25; margin: 0 0 10px; }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.35rem); letter-spacing: -0.03em; }
+    h2 { font-size: 1.28rem; }
+    h3 { font-size: 1.05rem; }
+    p { margin: 0 0 12px; }
+    .lead { color: var(--muted); font-size: 1.02rem; }
+    .muted { color: var(--muted); }
+    .faint { color: var(--faint); font-size: 0.9rem; }
+
+    .hero, .card, .stage, .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero { padding: 22px; margin: 18px 0; }
+    .banner {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--amber-dim);
+      border: 1px solid #6a5424;
+      color: #f6ddb0;
+      font-weight: 600;
+    }
+
+    .grid-2 {
+      display: grid;
+      gap: 14px;
+    }
+    @media (min-width: 800px) {
+      .grid-2 { grid-template-columns: 1.1fr 0.9fr; }
+      .topbar-inner { grid-template-columns: 1fr; }
+    }
+
+    .card, .panel { padding: 18px; margin: 14px 0; }
+    label { display: block; font-weight: 650; margin-bottom: 6px; }
+    input[type="date"],
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg-soft);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font: inherit;
+    }
+    textarea { min-height: 84px; resize: vertical; }
+    input:focus, select:focus, textarea:focus, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .row > * { flex: 1 1 160px; }
+
+    button, .btn {
+      appearance: none;
+      border: 1px solid #3b6f64;
+      background: #1d4a42;
+      color: #e9fff9;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: var(--bg-soft);
+      border-color: var(--line);
+      color: var(--text);
+    }
+    button.danger {
+      background: var(--rose-dim);
+      border-color: #7a3a40;
+      color: #ffd6d6;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 650; }
+    .table-wrap { overflow-x: auto; }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 8px 0 4px;
+    }
+    .nav a {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.86rem;
+    }
+
+    .stage {
+      margin: 14px 0;
+      overflow: hidden;
+    }
+    .stage.locked { opacity: 0.78; }
+    .stage.current { border-color: #3d8f7e; }
+    .stage.done { border-color: #3d6a48; }
+    .stage-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 16px 18px 0;
+    }
+    .stage-kicker {
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 750;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .stage-body { padding: 8px 18px 18px; }
+    .status-pill {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: var(--bg-soft);
+      color: var(--muted);
+    }
+    .status-pill.current { color: var(--accent); border-color: #2f6a5e; background: var(--accent-dim); }
+    .status-pill.done { color: var(--ok); border-color: #3d6a48; background: #1b3322; }
+    .status-pill.locked { color: var(--lock); }
+
+    .block {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 10px 0;
+    }
+    .block h4 { margin-bottom: 8px; color: #d5deea; }
+    .check {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 7px 0;
+      border-top: 1px solid rgba(44, 54, 70, 0.7);
+    }
+    .check:first-of-type { border-top: 0; }
+    .check input {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      flex: 0 0 auto;
+    }
+    .check span { color: var(--text); }
+    .pass {
+      border-color: #6a5424;
+      background: #241e12;
+    }
+    .pass h4 { color: var(--amber); }
+    .maths {
+      border-color: #3d5a78;
+      background: #15202c;
+    }
+    .gate-note {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .days {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (min-width: 700px) {
+      .days { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .day {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .day strong { display: block; margin-bottom: 8px; }
+    .hours-warn { color: var(--rose); font-size: 0.84rem; margin-top: 6px; }
+
+    .warn {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--rose-dim);
+      border: 1px solid #7a3a40;
+      color: #ffd6d6;
+      font-weight: 650;
+    }
+    .okbox {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #1b3322;
+      border: 1px solid #3d6a48;
+      color: #d4f5dc;
+    }
+
+    .log-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      background: var(--bg-elev);
+    }
+    .log-item header {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .empty { color: var(--faint); font-style: italic; }
+
+    footer {
+      margin-top: 28px;
+      color: var(--faint);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 700px) {
+      .topbar-inner { padding: 8px 0; gap: 6px; }
+      .brand { font-size: 0.92rem; }
+      .badge { font-size: 0.78rem; padding: 4px 9px; }
+      .progress-meta { font-size: 0.78rem; }
+      .stage-head { flex-direction: column; }
+      .table-wrap table,
+      .table-wrap thead,
+      .table-wrap tbody,
+      .table-wrap th,
+      .table-wrap td,
+      .table-wrap tr { display: block; width: 100%; }
+      .table-wrap thead { display: none; }
+      .table-wrap tr {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        margin: 0 0 10px;
+        padding: 8px 10px;
+        background: var(--bg-elev);
+      }
+      .table-wrap td {
+        border: 0;
+        padding: 4px 0;
+        font-size: 0.92rem;
+      }
+      .table-wrap td::before {
+        content: attr(data-label);
+        display: block;
+        color: var(--muted);
+        font-size: 0.75rem;
+        font-weight: 650;
+        margin-bottom: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div class="brand">Course<span>load</span> · Learning base</div>
+        <div class="badge" id="currentStageBadge">Current stage: Stage 0</div>
+      </div>
+      <div class="progress-meta">
+        <span id="progressLabel">Progress: 0%</span>
+        <span id="progressDetail">0 of 0 checks</span>
+      </div>
+      <div class="bar" aria-hidden="true"><span id="progressBar"></span></div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="hero" id="overview">
+      <h1>Learning base only. No posting until stage 6.</h1>
+      <p class="lead">Here is the actual curriculum, in order, with a pass test per stage and no skipping.</p>
+      <p>Total: six to eight months at about an hour a day, a year if it slips. The order matters because you cannot attack what you cannot build, and you cannot measure what you cannot run.</p>
+      <div class="banner">No posting until stage 6. Finish the stage you are on. A later stage stays locked until the previous pass test is checked.</div>
+      <nav class="nav" aria-label="Page sections">
+        <a href="#schedule">Schedule</a>
+        <a href="#rhythm">Weekly rhythm</a>
+        <a href="#rules">Rules</a>
+        <a href="#stages">Stages</a>
+        <a href="#failure-log">Failure log</a>
+        <a href="#backup">Backup</a>
+      </nav>
+    </section>
+
+    <section class="card" id="schedule">
+      <h2>Schedule calculator</h2>
+      <p class="muted">Pick a start date. Target ranges use each stage’s stated duration. Stage 1 shows both the six-week and eight-week ends. The two-week maths block is nested in the last two weeks of Stage 1, not a separate block. Stage 4 uses four to five weeks.</p>
+      <div class="row">
+        <div>
+          <label for="startDate">Start date</label>
+          <input type="date" id="startDate">
+        </div>
+        <div>
+          <label for="pace">Pace for “current stage” by calendar</label>
+          <select id="pace">
+            <option value="min">On track (shortest stated durations)</option>
+            <option value="max">Upper bound (longest stated durations)</option>
+          </select>
+        </div>
+      </div>
+      <p class="faint" id="scheduleSummary"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Block</th>
+              <th>Duration</th>
+              <th>Target start</th>
+              <th>Target end</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="rhythm">
+      <h2>Weekly rhythm</h2>
+      <p>One and a half hours max a day, six days. Beyond that you will quit, and discarded effort is worse than short effort. Sunday is the rest day.</p>
+      <p class="faint" id="weekLabel"></p>
+      <div class="days" id="weekDays"></div>
+      <div class="block" style="margin-top:14px">
+        <label class="check">
+          <input type="checkbox" id="rereadCheck">
+          <span>Forty minutes a week rereading your own old code. That is where the retention is.</span>
+        </label>
+      </div>
+      <div class="block">
+        <h3>Resets</h3>
+        <p>Two resets allowed across the whole run. A missed week is a reset used.</p>
+        <p id="resetLabel"><strong>0 / 2 resets used</strong></p>
+        <div id="resetWarn" hidden class="warn">Both resets are used. A further missed week has no reset left.</div>
+        <div class="row" style="margin-top:10px">
+          <button type="button" id="useResetBtn">Record a missed week (use a reset)</button>
+          <button type="button" class="secondary" id="undoResetBtn">Undo last reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="rules">
+      <h2>Rules of the base</h2>
+      <ul>
+        <li><strong>One and a half hours max a day, six days.</strong> Beyond that you will quit, and discarded effort is worse than short effort.</li>
+        <li><strong>Agents explain and review, never type.</strong> A line you did not type is a line you cannot fix.</li>
+        <li><strong>Two resets allowed across the whole run.</strong> A missed week is a reset used.</li>
+        <li><strong>No new tools, books, or courses mid-stage.</strong> Finish the stage first.</li>
+        <li><strong>Forty minutes a week rereading your own old code.</strong> That is where the retention is.</li>
+        <li><strong>Keep a failure log from day one.</strong> Every error you hit and how you fixed it, and it feeds stage 5 directly.</li>
+      </ul>
+    </section>
+
+    <section id="stages">
+      <h2>Curriculum stages</h2>
+      <p class="muted">Check topics and resources as you finish them. Each stage’s pass test unlocks the next stage. You type every line. Agents may explain; they may not write.</p>
+      <div id="stageList"></div>
+    </section>
+
+    <section class="card" id="failure-log">
+      <h2>Failure log</h2>
+      <p>Keep a failure log from day one. Every error you hit and how you fixed it, and it feeds stage 5 directly.</p>
+      <form id="failureForm">
+        <div class="row">
+          <div>
+            <label for="failStage">Stage</label>
+            <select id="failStage" required>
+              <option value="0">Stage 0</option>
+              <option value="1">Stage 1</option>
+              <option value="maths">Maths (end of Stage 1)</option>
+              <option value="2">Stage 2</option>
+              <option value="3">Stage 3</option>
+              <option value="4">Stage 4</option>
+              <option value="5">Stage 5</option>
+              <option value="6">Stage 6</option>
+            </select>
+          </div>
+          <div>
+            <label for="failDate">Date</label>
+            <input type="date" id="failDate" required>
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <label for="failError">Error / symptom</label>
+          <textarea id="failError" required placeholder="What broke, and what you saw"></textarea>
+        </div>
+        <div style="margin-top:10px">
+          <label for="failFix">Fix</label>
+          <textarea id="failFix" required placeholder="How you fixed it"></textarea>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button type="submit">Add to failure log</button>
+          <button type="button" class="secondary" id="exportFailJson">Export JSON</button>
+          <button type="button" class="secondary" id="exportFailMd">Export Markdown</button>
+        </div>
+      </form>
+      <div id="failureList"></div>
+    </section>
+
+    <section class="card" id="backup">
+      <h2>Backup and restore</h2>
+      <p class="muted">Progress lives in this browser’s localStorage. Export a JSON file to move it between phone and desktop, then import it on the other device.</p>
+      <div class="row">
+        <button type="button" id="exportProgressBtn">Export progress JSON</button>
+        <label class="btn secondary" for="importProgressFile" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer">Import progress JSON</label>
+        <input type="file" id="importProgressFile" accept="application/json,.json" hidden>
+      </div>
+      <p class="faint" id="backupStatus" style="margin-top:10px"></p>
+    </section>
+
+    <section class="card" id="end">
+      <h2>What you have at the end</h2>
+      <p>A person who can build a small agent, break it, measure the damage, and fix it, with written evidence for each. That is the base, and only then is there anything worth putting out.</p>
+    </section>
+
+    <footer>
+      Progress, weekly ticks, resets, and the failure log stay on this device until you export them. Open this file locally or from GitHub Pages.
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "courseload.v1";
+      var DAYS = [
+        { id: "mon", label: "Monday" },
+        { id: "tue", label: "Tuesday" },
+        { id: "wed", label: "Wednesday" },
+        { id: "thu", label: "Thursday" },
+        { id: "fri", label: "Friday" },
+        { id: "sat", label: "Saturday" }
+      ];
+
+      var STAGES = [
+        {
+          id: "0",
+          title: "Stage 0, two weeks: machine and tooling",
+          durationLabel: "two weeks",
+          minWeeks: 2,
+          maxWeeks: 2,
+          intro: "Dull and non-negotiable.",
+          topics: [
+            { id: "s0-t-terminal", text: "Terminal" },
+            { id: "s0-t-paths", text: "File paths" },
+            { id: "s0-t-git", text: "git" },
+            { id: "s0-t-editor", text: "A code editor" },
+            { id: "s0-t-errors", text: "Reading an error message without panicking" },
+            { id: "s0-t-venv", text: "Python virtual environments" },
+            { id: "s0-t-script", text: "Running a script" }
+          ],
+          topicsProse: "Terminal, file paths, git, a code editor, reading an error message without panicking, Python virtual environments, running a script. Dull and non-negotiable.",
+          resources: [
+            { id: "s0-r-atbs", text: "The first four chapters of Automate the Boring Stuff with Python (free online, Al Sweigart)", href: "https://automatetheboringstuff.com/" },
+            { id: "s0-r-git", text: "The git basics in the official git book", href: "https://git-scm.com/book/en/v2" }
+          ],
+          resourcesProse: "The first four chapters of Automate the Boring Stuff with Python (free online, Al Sweigart), and the git basics in the official git book.",
+          passId: "s0-pass",
+          passTest: "From a blank folder, create a venv, write a script that prints a file's contents, break it on purpose, read the traceback, and fix it, without asking anyone."
+        },
+        {
+          id: "1",
+          title: "Stage 1, six to eight weeks: Python that works",
+          durationLabel: "six to eight weeks",
+          minWeeks: 6,
+          maxWeeks: 8,
+          intro: "You type every line. Agents may explain; they may not write.",
+          topics: [
+            { id: "s1-t-types", text: "Types" },
+            { id: "s1-t-flow", text: "Control flow" },
+            { id: "s1-t-fn", text: "Functions" },
+            { id: "s1-t-files", text: "Files" },
+            { id: "s1-t-csv", text: "CSV" },
+            { id: "s1-t-json", text: "JSON" },
+            { id: "s1-t-errors", text: "Error handling" },
+            { id: "s1-t-tests", text: "Tests" }
+          ],
+          topicsProse: "Types, control flow, functions, files, CSV, JSON, error handling, and tests. You type every line. Agents may explain; they may not write.",
+          resources: [
+            { id: "s1-r-atbs", text: "Rest of Automate the Boring Stuff", href: "https://automatetheboringstuff.com/" },
+            { id: "s1-r-pcc", text: "Python Crash Course for exercises" },
+            { id: "s1-r-pytest", text: "Chapters on pytest in the Python docs / pytest documentation", href: "https://docs.pytest.org/" },
+            { id: "s1-r-logging", text: "Chapters on logging in the Python docs", href: "https://docs.python.org/3/howto/logging.html" }
+          ],
+          resourcesProse: "Rest of Automate the Boring Stuff, then Python Crash Course for exercises. Chapters on pytest and logging in the Python docs.",
+          passId: "s1-pass",
+          passTest: "A script that reads a CSV, validates required columns, skips bad rows, writes both a clean file and an errors file, logs each rejection, and exits nonzero when the bad-row share is too high. Then a pytest file that proves it.",
+          maths: {
+            title: "The maths you actually need",
+            prose: "No degree maths. Means, variance, distribution, significance, sample size. Learn only what is needed to say whether a number is trustworthy. Two weeks at the end of stage 1, not a separate block.",
+            items: [
+              { id: "math-means", text: "Means" },
+              { id: "math-variance", text: "Variance" },
+              { id: "math-dist", text: "Distribution" },
+              { id: "math-sig", text: "Significance" },
+              { id: "math-sample", text: "Sample size" }
+            ]
+          }
+        },
+        {
+          id: "2",
+          title: "Stage 2, three weeks: data and APIs",
+          durationLabel: "three weeks",
+          minWeeks: 3,
+          maxWeeks: 3,
+          intro: "HTTP, JSON, auth, status codes, retries, rate limits, plus SQL you already partly have: joins, aggregates, indexes. Postgres locally.",
+          topics: [
+            { id: "s2-t-http", text: "HTTP" },
+            { id: "s2-t-json", text: "JSON" },
+            { id: "s2-t-auth", text: "Auth" },
+            { id: "s2-t-status", text: "Status codes" },
+            { id: "s2-t-retries", text: "Retries" },
+            { id: "s2-t-rate", text: "Rate limits" },
+            { id: "s2-t-joins", text: "SQL joins" },
+            { id: "s2-t-agg", text: "SQL aggregates" },
+            { id: "s2-t-idx", text: "SQL indexes" },
+            { id: "s2-t-pg", text: "Postgres locally" }
+          ],
+          topicsProse: "HTTP, JSON, auth, status codes, retries, rate limits, plus SQL you already partly have: joins, aggregates, indexes. Postgres locally.",
+          resources: [
+            { id: "s2-r-requests", text: "The requests library docs", href: "https://requests.readthedocs.io/" },
+            { id: "s2-r-sqlbook", text: "SQL for Data Analysis exercises" },
+            { id: "s2-r-mode", text: "The Mode SQL tutorial", href: "https://mode.com/sql-tutorial/" }
+          ],
+          resourcesProse: "The requests library docs, and SQL for Data Analysis exercises or the Mode SQL tutorial.",
+          passId: "s2-pass",
+          passTest: "A script that pulls a public JSON API, stores it into Postgres, and re-runs safely without duplicating rows."
+        },
+        {
+          id: "3",
+          title: "Stage 3, four weeks: talking to models properly",
+          durationLabel: "four weeks",
+          minWeeks: 4,
+          maxWeeks: 4,
+          intro: "Messages, system prompts, structured outputs, function and tool calling, JSON schemas, streaming, retries, timeouts, token and cost control. Then three small agents that each do one narrow job.",
+          topics: [
+            { id: "s3-t-messages", text: "Messages" },
+            { id: "s3-t-system", text: "System prompts" },
+            { id: "s3-t-struct", text: "Structured outputs" },
+            { id: "s3-t-tools", text: "Function and tool calling" },
+            { id: "s3-t-schema", text: "JSON schemas" },
+            { id: "s3-t-stream", text: "Streaming" },
+            { id: "s3-t-retries", text: "Retries" },
+            { id: "s3-t-timeouts", text: "Timeouts" },
+            { id: "s3-t-cost", text: "Token and cost control" },
+            { id: "s3-t-agents", text: "Three small agents that each do one narrow job" }
+          ],
+          topicsProse: "Messages, system prompts, structured outputs, function and tool calling, JSON schemas, streaming, retries, timeouts, token and cost control. Then three small agents that each do one narrow job.",
+          resources: [
+            { id: "s3-r-provider", text: "Provider API docs for the model you use" },
+            { id: "s3-r-hf", text: "The Hugging Face agents course, first half", href: "https://huggingface.co/learn/agents-course" }
+          ],
+          resourcesProse: "Provider API docs for the model you use, and the Hugging Face agents course, first half.",
+          passId: "s3-pass",
+          passTest: "An agent that takes a structured input, calls one tool, returns validated JSON, and degrades cleanly when the tool times out or returns junk. Include a cost cap so a runaway call cannot bill you."
+        },
+        {
+          id: "4",
+          title: "Stage 4, four to five weeks: agent architecture",
+          durationLabel: "four to five weeks",
+          minWeeks: 4,
+          maxWeeks: 5,
+          intro: "MCP servers and tools, memory, retrieval, scheduling, guardrails, tracing, budgets, deadline and retry design, and handoff between steps.",
+          topics: [
+            { id: "s4-t-mcp", text: "MCP servers and tools" },
+            { id: "s4-t-memory", text: "Memory" },
+            { id: "s4-t-retrieval", text: "Retrieval" },
+            { id: "s4-t-sched", text: "Scheduling" },
+            { id: "s4-t-guard", text: "Guardrails" },
+            { id: "s4-t-trace", text: "Tracing" },
+            { id: "s4-t-budget", text: "Budgets" },
+            { id: "s4-t-deadline", text: "Deadline and retry design" },
+            { id: "s4-t-handoff", text: "Handoff between steps" }
+          ],
+          topicsProse: "MCP servers and tools, memory, retrieval, scheduling, guardrails, tracing, budgets, deadline and retry design, and handoff between steps.",
+          resources: [
+            { id: "s4-r-mcp", text: "The MCP specification", href: "https://modelcontextprotocol.io/specification" },
+            { id: "s4-r-hf", text: "The rest of the Hugging Face course", href: "https://huggingface.co/learn/agents-course" },
+            { id: "s4-r-chip", text: "AI Engineering by Chip Huyen for the systems view" }
+          ],
+          resourcesProse: "The MCP specification, the rest of the Hugging Face course, and AI Engineering by Chip Huyen for the systems view.",
+          passId: "s4-pass",
+          passTest: "A two-agent pipeline with tracing, a hard budget, a deadline, and a defined failure path. Then read your own trace and explain each step from the log alone."
+        },
+        {
+          id: "5",
+          title: "Stage 5, four weeks: adversarial",
+          durationLabel: "four weeks",
+          minWeeks: 4,
+          maxWeeks: 4,
+          intro: "Injection through data and documents, tool and permission abuse, memory poisoning, secret leakage, sandbox escape, and destructive actions without confirmation. Attack your own stage 3 and 4 work first.",
+          topics: [
+            { id: "s5-t-inject", text: "Injection through data and documents" },
+            { id: "s5-t-tools", text: "Tool and permission abuse" },
+            { id: "s5-t-memory", text: "Memory poisoning" },
+            { id: "s5-t-secrets", text: "Secret leakage" },
+            { id: "s5-t-sandbox", text: "Sandbox escape" },
+            { id: "s5-t-destruct", text: "Destructive actions without confirmation" },
+            { id: "s5-t-own", text: "Attack your own stage 3 and 4 work first" }
+          ],
+          topicsProse: "Injection through data and documents, tool and permission abuse, memory poisoning, secret leakage, sandbox escape, and destructive actions without confirmation. Attack your own stage 3 and 4 work first.",
+          resources: [
+            { id: "s5-r-owasp", text: "OWASP Top 10 for LLM Applications", href: "https://owasp.org/www-project-top-10-for-large-language-model-applications/" },
+            { id: "s5-r-port", text: "PortSwigger Web Security Academy labs for injection and auth", href: "https://portswigger.net/web-security" },
+            { id: "s5-r-bounty", text: "Two public bounty programs" }
+          ],
+          resourcesProse: "OWASP Top 10 for LLM Applications, then PortSwigger Web Security Academy labs for injection and auth, plus two public bounty programs.",
+          passId: "s5-pass",
+          passTest: "Five documented findings against your own agents, each with the payload, the impact, and the fix. All five reproduced by someone else from your notes alone."
+        },
+        {
+          id: "6",
+          title: "Stage 6, four weeks: measurement",
+          durationLabel: "four weeks",
+          minWeeks: 4,
+          maxWeeks: 4,
+          intro: "Test sets, rubrics, pass and fail criteria, inter-rater agreement, regression runs, and the statistics to prove a difference is real: means, variance, confidence intervals, significance, and sample size.",
+          topics: [
+            { id: "s6-t-sets", text: "Test sets" },
+            { id: "s6-t-rubrics", text: "Rubrics" },
+            { id: "s6-t-criteria", text: "Pass and fail criteria" },
+            { id: "s6-t-irr", text: "Inter-rater agreement" },
+            { id: "s6-t-reg", text: "Regression runs" },
+            { id: "s6-t-means", text: "Means" },
+            { id: "s6-t-var", text: "Variance" },
+            { id: "s6-t-ci", text: "Confidence intervals" },
+            { id: "s6-t-sig", text: "Significance" },
+            { id: "s6-t-n", text: "Sample size" }
+          ],
+          topicsProse: "Test sets, rubrics, pass and fail criteria, inter-rater agreement, regression runs, and the statistics to prove a difference is real: means, variance, confidence intervals, significance, and sample size.",
+          resources: [
+            { id: "s6-r-openintro", text: "Statistics by OpenIntro (free)", href: "https://www.openintro.org/book/os/" },
+            { id: "s6-r-statquest", text: "StatQuest videos for the concepts", href: "https://www.youtube.com/@statquest" },
+            { id: "s6-r-chip", text: "The eval chapters of AI Engineering" }
+          ],
+          resourcesProse: "Statistics by OpenIntro (free), StatQuest videos for the concepts, and the eval chapters of AI Engineering.",
+          passId: "s6-pass",
+          passTest: "Take one failure from stage 5, build ten cases, measure the failure rate before and after the fix, and state plainly whether the change is real or noise."
+        }
+      ];
+
+      function todayISO() {
+        return toISODate(new Date());
+      }
+
+      function toISODate(d) {
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, "0");
+        var day = String(d.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + day;
+      }
+
+      function parseISODate(s) {
+        var parts = String(s || "").split("-");
+        if (parts.length !== 3) return new Date();
+        return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      }
+
+      function addDays(d, n) {
+        var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        x.setDate(x.getDate() + n);
+        return x;
+      }
+
+      function addWeeks(d, n) {
+        return addDays(d, n * 7);
+      }
+
+      function formatDate(d) {
+        return d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+      }
+
+      function isoWeekKey(d) {
+        var date = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        var day = (date.getDay() + 6) % 7;
+        date.setDate(date.getDate() - day + 3);
+        var firstThursday = new Date(date.getFullYear(), 0, 4);
+        var week = 1 + Math.round(((date - firstThursday) / 86400000 - 3 + ((firstThursday.getDay() + 6) % 7)) / 7);
+        return date.getFullYear() + "-W" + String(week).padStart(2, "0");
+      }
+
+      function emptyWeek(key) {
+        var days = {};
+        var hours = {};
+        DAYS.forEach(function (d) {
+          days[d.id] = false;
+          hours[d.id] = "";
+        });
+        return { key: key, days: days, hours: hours, reread: false };
+      }
+
+      function defaultState() {
+        return {
+          startDate: todayISO(),
+          pace: "min",
+          checks: {},
+          week: emptyWeek(isoWeekKey(new Date())),
+          weekHistory: {},
+          resetsUsed: 0,
+          failures: []
+        };
+      }
+
+      function loadState() {
+        var base = defaultState();
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return base;
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return base;
+          base.startDate = parsed.startDate || base.startDate;
+          base.pace = parsed.pace === "max" ? "max" : "min";
+          base.checks = parsed.checks && typeof parsed.checks === "object" ? parsed.checks : {};
+          base.resetsUsed = Math.max(0, Math.min(2, Number(parsed.resetsUsed) || 0));
+          base.failures = Array.isArray(parsed.failures) ? parsed.failures : [];
+          base.weekHistory = parsed.weekHistory && typeof parsed.weekHistory === "object" ? parsed.weekHistory : {};
+          var currentKey = isoWeekKey(new Date());
+          if (parsed.week && parsed.week.key === currentKey) {
+            base.week = parsed.week;
+          } else if (parsed.week && parsed.week.key) {
+            base.weekHistory[parsed.week.key] = parsed.week;
+            base.week = emptyWeek(currentKey);
+          }
+          DAYS.forEach(function (d) {
+            if (typeof base.week.days[d.id] !== "boolean") base.week.days[d.id] = false;
+            if (base.week.hours[d.id] == null) base.week.hours[d.id] = "";
+          });
+          return base;
+        } catch (err) {
+          return defaultState();
+        }
+      }
+
+      var state = loadState();
+
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      function allCheckIds() {
+        var ids = [];
+        STAGES.forEach(function (stage) {
+          stage.topics.forEach(function (item) { ids.push(item.id); });
+          stage.resources.forEach(function (item) { ids.push(item.id); });
+          ids.push(stage.passId);
+          if (stage.maths) {
+            stage.maths.items.forEach(function (item) { ids.push(item.id); });
+          }
+        });
+        return ids;
+      }
+
+      function isChecked(id) {
+        return !!state.checks[id];
+      }
+
+      function stageUnlocked(index) {
+        if (index === 0) return true;
+        return isChecked(STAGES[index - 1].passId);
+      }
+
+      function firstIncompleteStageIndex() {
+        for (var i = 0; i < STAGES.length; i++) {
+          if (!isChecked(STAGES[i].passId)) return i;
+        }
+        return STAGES.length - 1;
+      }
+
+      function computeSchedule() {
+        var start = parseISODate(state.startDate);
+        var cursorMin = start;
+        var cursorMax = start;
+        var rows = [];
+        STAGES.forEach(function (stage) {
+          var startMin = cursorMin;
+          var startMax = cursorMax;
+          var endMin = addDays(addWeeks(startMin, stage.minWeeks), -1);
+          var endMax = addDays(addWeeks(startMax, stage.maxWeeks), -1);
+          var row = {
+            id: stage.id,
+            label: stage.title,
+            duration: stage.durationLabel,
+            startMin: startMin,
+            startMax: startMax,
+            endMin: endMin,
+            endMax: endMax
+          };
+          rows.push(row);
+          if (stage.maths) {
+            rows.push({
+              id: "maths",
+              label: "Maths, nested at the end of Stage 1",
+              duration: "two weeks",
+              startMin: addDays(endMin, -13),
+              startMax: addDays(endMax, -13),
+              endMin: endMin,
+              endMax: endMax,
+              nested: true
+            });
+          }
+          cursorMin = addDays(endMin, 1);
+          cursorMax = addDays(endMax, 1);
+        });
+        return {
+          rows: rows,
+          overallStart: start,
+          overallEndMin: addDays(cursorMin, -1),
+          overallEndMax: addDays(cursorMax, -1)
+        };
+      }
+
+      function calendarStage(schedule) {
+        var today = parseISODate(todayISO());
+        var pace = state.pace === "max" ? "Max" : "Min";
+        if (today < schedule.overallStart) return "Not started";
+        for (var i = 0; i < STAGES.length; i++) {
+          var row = schedule.rows.filter(function (r) { return r.id === STAGES[i].id; })[0];
+          var start = row["start" + pace];
+          var end = row["end" + pace];
+          if (today >= start && today <= end) {
+            if (STAGES[i].id === "1") {
+              var maths = schedule.rows.filter(function (r) { return r.id === "maths"; })[0];
+              if (today >= maths["start" + pace] && today <= maths["end" + pace]) {
+                return "Stage 1 · maths block";
+              }
+            }
+            return "Stage " + STAGES[i].id;
+          }
+        }
+        if (today > schedule["overallEnd" + pace]) return "Past target end";
+        return "Stage " + STAGES[firstIncompleteStageIndex()].id;
+      }
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function download(filename, text, type) {
+        var blob = new Blob([text], { type: type || "text/plain" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function renderSchedule() {
+        var schedule = computeSchedule();
+        var body = document.getElementById("scheduleBody");
+        body.innerHTML = schedule.rows.map(function (row) {
+          var start = row.startMin.getTime() === row.startMax.getTime()
+            ? formatDate(row.startMin)
+            : formatDate(row.startMin) + " · latest " + formatDate(row.startMax);
+          var end = row.endMin.getTime() === row.endMax.getTime()
+            ? formatDate(row.endMin)
+            : formatDate(row.endMin) + " · latest " + formatDate(row.endMax);
+          var label = row.nested ? "↳ " + row.label : row.label;
+          return "<tr><td data-label=\"Block\">" + escapeHtml(label) + "</td><td data-label=\"Duration\">" + escapeHtml(row.duration) + "</td><td data-label=\"Target start\">" + escapeHtml(start) + "</td><td data-label=\"Target end\">" + escapeHtml(end) + "</td></tr>";
+        }).join("");
+        document.getElementById("scheduleSummary").textContent =
+          "Overall target: " + formatDate(schedule.overallStart) + " to " + formatDate(schedule.overallEndMin) +
+          " on the shortest stated durations, or " + formatDate(schedule.overallEndMax) +
+          " on the longest. Calendar current block: " + calendarStage(schedule) + ".";
+      }
+
+      function renderProgress() {
+        var ids = allCheckIds();
+        var done = ids.filter(isChecked).length;
+        var pct = ids.length ? Math.round((done / ids.length) * 100) : 0;
+        document.getElementById("progressBar").style.width = pct + "%";
+        document.getElementById("progressLabel").textContent = "Progress: " + pct + "%";
+        document.getElementById("progressDetail").textContent = done + " of " + ids.length + " checks";
+        var idx = firstIncompleteStageIndex();
+        var allDone = STAGES.every(function (s) { return isChecked(s.passId); });
+        document.getElementById("currentStageBadge").textContent = allDone
+          ? "Current stage: complete"
+          : "Current stage: Stage " + STAGES[idx].id;
+      }
+
+      function checkRow(item, locked) {
+        var checked = isChecked(item.id) ? " checked" : "";
+        var disabled = locked ? " disabled" : "";
+        var label = item.href
+          ? '<a href="' + escapeHtml(item.href) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.text) + "</a>"
+          : escapeHtml(item.text);
+        return '<label class="check"><input type="checkbox" data-check="' + escapeHtml(item.id) + '"' + checked + disabled + "><span>" + label + "</span></label>";
+      }
+
+      function renderStages() {
+        var current = firstIncompleteStageIndex();
+        var html = STAGES.map(function (stage, index) {
+          var unlocked = stageUnlocked(index);
+          var done = isChecked(stage.passId);
+          var cls = "stage" + (!unlocked ? " locked" : "") + (done ? " done" : "") + (unlocked && index === current && !done ? " current" : "");
+          var status = !unlocked ? "Locked" : done ? "Pass test checked" : index === current ? "Current" : "Open";
+          var statusCls = !unlocked ? "locked" : done ? "done" : index === current ? "current" : "";
+          var prev = index === 0 ? "" : "Stage " + STAGES[index - 1].id;
+          var gate = index === 0
+            ? "Stage 0 is open. Checking this pass test unlocks Stage 1."
+            : unlocked
+              ? "This stage unlocked because the Stage " + STAGES[index - 1].id + " pass test is checked. Checking this pass test unlocks " + (index === STAGES.length - 1 ? "the end of the base." : "Stage " + STAGES[index + 1].id + ".")
+              : "Locked until the " + prev + " pass test is checked. No skipping.";
+
+          var mathsHtml = "";
+          if (stage.maths) {
+            mathsHtml =
+              '<div class="block maths">' +
+              "<h4>" + escapeHtml(stage.maths.title) + "</h4>" +
+              "<p>" + escapeHtml(stage.maths.prose) + "</p>" +
+              stage.maths.items.map(function (item) { return checkRow(item, !unlocked); }).join("") +
+              "</div>";
+          }
+
+          return (
+            '<article class="' + cls + '" id="stage-' + stage.id + '">' +
+              '<div class="stage-head">' +
+                "<div>" +
+                  '<div class="stage-kicker">Stage ' + stage.id + "</div>" +
+                  "<h3>" + escapeHtml(stage.title) + "</h3>" +
+                  '<p class="muted">' + escapeHtml(stage.intro) + "</p>" +
+                "</div>" +
+                '<div class="status-pill ' + statusCls + '">' + status + "</div>" +
+              "</div>" +
+              '<div class="stage-body">' +
+                '<div class="block"><h4>Topics</h4><p>' + escapeHtml(stage.topicsProse) + "</p>" +
+                  stage.topics.map(function (item) { return checkRow(item, !unlocked); }).join("") +
+                "</div>" +
+                '<div class="block"><h4>Resources</h4><p>' + escapeHtml(stage.resourcesProse) + "</p>" +
+                  stage.resources.map(function (item) { return checkRow(item, !unlocked); }).join("") +
+                "</div>" +
+                mathsHtml +
+                '<div class="block pass"><h4>Pass test</h4><p>' + escapeHtml(stage.passTest) + "</p>" +
+                  checkRow({ id: stage.passId, text: "I passed this test." }, !unlocked) +
+                "</div>" +
+                '<p class="gate-note">' + escapeHtml(gate) + "</p>" +
+              "</div>" +
+            "</article>"
+          );
+        }).join("");
+        document.getElementById("stageList").innerHTML = html;
+      }
+
+      function renderWeek() {
+        var monday = (function () {
+          var now = new Date();
+          var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          var day = (d.getDay() + 6) % 7;
+          d.setDate(d.getDate() - day);
+          return d;
+        })();
+        document.getElementById("weekLabel").textContent =
+          "This week: " + state.week.key + " · " + formatDate(monday) + " to " + formatDate(addDays(monday, 5)) + " (Mon–Sat). Hours above 1.5 are flagged.";
+        document.getElementById("weekDays").innerHTML = DAYS.map(function (d) {
+          var checked = state.week.days[d.id] ? " checked" : "";
+          var hours = state.week.hours[d.id] == null ? "" : state.week.hours[d.id];
+          var warn = Number(hours) > 1.5 ? '<div class="hours-warn">Over 1.5 hours. The daily max is one and a half hours.</div>' : "";
+          return (
+            '<div class="day">' +
+              "<strong>" + d.label + "</strong>" +
+              '<label class="check"><input type="checkbox" data-day="' + d.id + '"' + checked + "><span>Studied today</span></label>" +
+              '<label for="hours-' + d.id + '">Hours</label>' +
+              '<input type="number" min="0" max="8" step="0.25" id="hours-' + d.id + '" data-hours="' + d.id + '" value="' + escapeHtml(hours) + '">' +
+              warn +
+            "</div>"
+          );
+        }).join("");
+        document.getElementById("rereadCheck").checked = !!state.week.reread;
+        document.getElementById("resetLabel").innerHTML = "<strong>" + state.resetsUsed + " / 2 resets used</strong>";
+        document.getElementById("resetWarn").hidden = state.resetsUsed < 2;
+        document.getElementById("useResetBtn").disabled = state.resetsUsed >= 2;
+        document.getElementById("undoResetBtn").disabled = state.resetsUsed <= 0;
+      }
+
+      function stageName(id) {
+        if (id === "maths") return "Maths (end of Stage 1)";
+        return "Stage " + id;
+      }
+
+      function renderFailures() {
+        var list = document.getElementById("failureList");
+        if (!state.failures.length) {
+          list.innerHTML = '<p class="empty">No failures logged yet.</p>';
+          return;
+        }
+        list.innerHTML = state.failures.map(function (item, i) {
+          return (
+            '<article class="log-item">' +
+              "<header><strong>" + escapeHtml(stageName(item.stage)) + "</strong><span class='faint'>" + escapeHtml(item.date) + "</span></header>" +
+              "<p><strong>Error / symptom:</strong> " + escapeHtml(item.error) + "</p>" +
+              "<p><strong>Fix:</strong> " + escapeHtml(item.fix) + "</p>" +
+              '<button type="button" class="secondary" data-del-fail="' + i + '">Delete</button>' +
+            "</article>"
+          );
+        }).join("");
+      }
+
+      function renderAll() {
+        document.getElementById("startDate").value = state.startDate;
+        document.getElementById("pace").value = state.pace;
+        document.getElementById("failDate").value = todayISO();
+        renderSchedule();
+        renderProgress();
+        renderStages();
+        renderWeek();
+        renderFailures();
+      }
+
+      document.getElementById("startDate").addEventListener("change", function (e) {
+        state.startDate = e.target.value || todayISO();
+        saveState();
+        renderSchedule();
+      });
+
+      document.getElementById("pace").addEventListener("change", function (e) {
+        state.pace = e.target.value === "max" ? "max" : "min";
+        saveState();
+        renderSchedule();
+      });
+
+      document.getElementById("stageList").addEventListener("change", function (e) {
+        var id = e.target.getAttribute("data-check");
+        if (!id) return;
+        state.checks[id] = !!e.target.checked;
+        saveState();
+        renderProgress();
+        renderStages();
+      });
+
+      document.getElementById("weekDays").addEventListener("change", function (e) {
+        var day = e.target.getAttribute("data-day");
+        var hoursDay = e.target.getAttribute("data-hours");
+        if (day) state.week.days[day] = !!e.target.checked;
+        if (hoursDay) state.week.hours[hoursDay] = e.target.value;
+        saveState();
+        renderWeek();
+      });
+
+      document.getElementById("rereadCheck").addEventListener("change", function (e) {
+        state.week.reread = !!e.target.checked;
+        saveState();
+      });
+
+      document.getElementById("useResetBtn").addEventListener("click", function () {
+        if (state.resetsUsed >= 2) return;
+        state.resetsUsed += 1;
+        saveState();
+        renderWeek();
+      });
+
+      document.getElementById("undoResetBtn").addEventListener("click", function () {
+        if (state.resetsUsed <= 0) return;
+        state.resetsUsed -= 1;
+        saveState();
+        renderWeek();
+      });
+
+      document.getElementById("failureForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        state.failures.unshift({
+          stage: document.getElementById("failStage").value,
+          date: document.getElementById("failDate").value,
+          error: document.getElementById("failError").value.trim(),
+          fix: document.getElementById("failFix").value.trim()
+        });
+        document.getElementById("failError").value = "";
+        document.getElementById("failFix").value = "";
+        saveState();
+        renderFailures();
+      });
+
+      document.getElementById("failureList").addEventListener("click", function (e) {
+        var idx = e.target.getAttribute("data-del-fail");
+        if (idx == null) return;
+        state.failures.splice(Number(idx), 1);
+        saveState();
+        renderFailures();
+      });
+
+      document.getElementById("exportFailJson").addEventListener("click", function () {
+        download("courseload-failure-log.json", JSON.stringify(state.failures, null, 2), "application/json");
+      });
+
+      document.getElementById("exportFailMd").addEventListener("click", function () {
+        var lines = ["# Courseload failure log", ""];
+        if (!state.failures.length) lines.push("_No entries._");
+        state.failures.forEach(function (item, i) {
+          lines.push("## " + (i + 1) + ". " + stageName(item.stage) + " · " + item.date);
+          lines.push("");
+          lines.push("- Error / symptom: " + item.error);
+          lines.push("- Fix: " + item.fix);
+          lines.push("");
+        });
+        download("courseload-failure-log.md", lines.join("\n"), "text/markdown");
+      });
+
+      document.getElementById("exportProgressBtn").addEventListener("click", function () {
+        download("courseload-progress.json", JSON.stringify(state, null, 2), "application/json");
+        document.getElementById("backupStatus").textContent = "Progress exported.";
+      });
+
+      document.getElementById("importProgressFile").addEventListener("change", function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var parsed = JSON.parse(String(reader.result));
+            if (!parsed || typeof parsed !== "object") throw new Error("Invalid file");
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+            state = loadState();
+            saveState();
+            renderAll();
+            document.getElementById("backupStatus").textContent = "Progress imported.";
+          } catch (err) {
+            document.getElementById("backupStatus").textContent = "Import failed. Use a progress JSON file exported from this page.";
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
