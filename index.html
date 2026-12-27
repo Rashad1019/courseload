@@ -290,6 +290,17 @@
       align-items: flex-start;
       padding: 4px 0;
     }
+    .check label {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin: 0;
+      font-weight: 400;
+    }
+    .resource-group { margin: 0 0 16px; }
+    .resource-group h3 { margin-bottom: 4px; }
+    .resource-list { margin: 0; padding-left: 1.2rem; }
+    .resource-list li { margin: 0 0 6px; }
     .check input {
       appearance: none;
       margin-top: 5px;
@@ -457,6 +468,7 @@
         <p class="pass-line" id="todayPass">Pass test: from a blank folder, create a venv, write a script that prints a file's contents, break it on purpose, read the traceback, and fix it, without asking anyone.</p>
       </div>
       <nav class="nav" aria-label="Page sections">
+        <a href="#resources">Resources</a>
         <a href="#schedule">Schedule</a>
         <a href="#rhythm">Weekly rhythm</a>
         <a href="#rules">Rules</a>
@@ -464,6 +476,12 @@
         <a href="#failure-log">Failure log</a>
         <a href="#backup">Backup</a>
       </nav>
+    </section>
+
+    <section id="resources">
+      <h2>Resources</h2>
+      <p>Open the material for the stage you are on. The list below is the curriculum, in order. No new tools, books, or courses mid-stage.</p>
+      <div id="resourceList"></div>
     </section>
 
     <section id="schedule">
@@ -636,7 +654,7 @@
           topicsProse: "Terminal, file paths, git, a code editor, reading an error message without panicking, Python virtual environments, running a script. Dull and non-negotiable.",
           resources: [
             { id: "s0-r-atbs", text: "The first four chapters of Automate the Boring Stuff with Python (free online, Al Sweigart)", href: "https://automatetheboringstuff.com/" },
-            { id: "s0-r-git", text: "The git basics in the official git book", href: "https://git-scm.com/book/en/v2" }
+            { id: "s0-r-git", text: "The git basics in the official git book", href: "https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository" }
           ],
           resourcesProse: "The first four chapters of Automate the Boring Stuff with Python (free online, Al Sweigart), and the git basics in the official git book.",
           passId: "s0-pass",
@@ -662,7 +680,7 @@
           topicsProse: "Types, control flow, functions, files, CSV, JSON, error handling, and tests. You type every line. Agents may explain; they may not write.",
           resources: [
             { id: "s1-r-atbs", text: "Rest of Automate the Boring Stuff", href: "https://automatetheboringstuff.com/" },
-            { id: "s1-r-pcc", text: "Python Crash Course for exercises" },
+            { id: "s1-r-pcc", text: "Python Crash Course for exercises", href: "https://nostarch.com/python-crash-course-3rd-edition" },
             { id: "s1-r-pytest", text: "Chapters on pytest in the Python docs / pytest documentation", href: "https://docs.pytest.org/" },
             { id: "s1-r-logging", text: "Chapters on logging in the Python docs", href: "https://docs.python.org/3/howto/logging.html" }
           ],
@@ -703,7 +721,7 @@
           topicsProse: "HTTP, JSON, auth, status codes, retries, rate limits, plus SQL you already partly have: joins, aggregates, indexes. Postgres locally.",
           resources: [
             { id: "s2-r-requests", text: "The requests library docs", href: "https://requests.readthedocs.io/" },
-            { id: "s2-r-sqlbook", text: "SQL for Data Analysis exercises" },
+            { id: "s2-r-sqlbook", text: "SQL for Data Analysis exercises", href: "https://www.oreilly.com/library/view/sql-for-data-analysis/9781492088776/" },
             { id: "s2-r-mode", text: "The Mode SQL tutorial", href: "https://mode.com/sql-tutorial/" }
           ],
           resourcesProse: "The requests library docs, and SQL for Data Analysis exercises or the Mode SQL tutorial.",
@@ -760,7 +778,7 @@
           resources: [
             { id: "s4-r-mcp", text: "The MCP specification", href: "https://modelcontextprotocol.io/specification" },
             { id: "s4-r-hf", text: "The rest of the Hugging Face course", href: "https://huggingface.co/learn/agents-course" },
-            { id: "s4-r-chip", text: "AI Engineering by Chip Huyen for the systems view" }
+            { id: "s4-r-chip", text: "AI Engineering by Chip Huyen for the systems view", href: "https://www.oreilly.com/library/view/ai-engineering/9781098166298/" }
           ],
           resourcesProse: "The MCP specification, the rest of the Hugging Face course, and AI Engineering by Chip Huyen for the systems view.",
           passId: "s4-pass",
@@ -784,7 +802,7 @@
           ],
           topicsProse: "Injection through data and documents, tool and permission abuse, memory poisoning, secret leakage, sandbox escape, and destructive actions without confirmation. Attack your own stage 3 and 4 work first.",
           resources: [
-            { id: "s5-r-owasp", text: "OWASP Top 10 for LLM Applications", href: "https://owasp.org/www-project-top-10-for-large-language-model-applications/" },
+            { id: "s5-r-owasp", text: "OWASP Top 10 for LLM Applications", href: "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/" },
             { id: "s5-r-port", text: "PortSwigger Web Security Academy labs for injection and auth", href: "https://portswigger.net/web-security" },
             { id: "s5-r-bounty", text: "Two public bounty programs" }
           ],
@@ -815,7 +833,7 @@
           resources: [
             { id: "s6-r-openintro", text: "Statistics by OpenIntro (free)", href: "https://www.openintro.org/book/os/" },
             { id: "s6-r-statquest", text: "StatQuest videos for the concepts", href: "https://www.youtube.com/@statquest" },
-            { id: "s6-r-chip", text: "The eval chapters of AI Engineering" }
+            { id: "s6-r-chip", text: "The eval chapters of AI Engineering", href: "https://www.oreilly.com/library/view/ai-engineering/9781098166298/" }
           ],
           resourcesProse: "Statistics by OpenIntro (free), StatQuest videos for the concepts, and the eval chapters of AI Engineering.",
           passId: "s6-pass",
@@ -1079,13 +1097,36 @@
         }
       }
 
+      function resourceLink(item) {
+        if (!item.href) return escapeHtml(item.text);
+        return '<a href="' + escapeHtml(item.href) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.text) + "</a>";
+      }
+
       function checkRow(item, locked) {
         var checked = isChecked(item.id) ? " checked" : "";
         var disabled = locked ? " disabled" : "";
-        var label = item.href
-          ? '<a href="' + escapeHtml(item.href) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.text) + "</a>"
-          : escapeHtml(item.text);
-        return '<label class="check"><input type="checkbox" data-check="' + escapeHtml(item.id) + '"' + checked + disabled + "><span>" + label + "</span></label>";
+        var link = item.href
+          ? ' <a href="' + escapeHtml(item.href) + '" target="_blank" rel="noopener noreferrer">Open</a>'
+          : "";
+        return '<div class="check"><label><input type="checkbox" data-check="' + escapeHtml(item.id) + '"' + checked + disabled + "><span>" + escapeHtml(item.text) + "</span></label>" + link + "</div>";
+      }
+
+      function renderResources() {
+        var list = document.getElementById("resourceList");
+        if (!list) return;
+        list.innerHTML = STAGES.map(function (stage) {
+          return (
+            '<div class="resource-group">' +
+              "<h3>" + escapeHtml(stage.title) + "</h3>" +
+              "<p>" + escapeHtml(stage.resourcesProse) + "</p>" +
+              '<ul class="resource-list">' +
+                stage.resources.map(function (item) {
+                  return "<li>" + resourceLink(item) + "</li>";
+                }).join("") +
+              "</ul>" +
+            "</div>"
+          );
+        }).join("");
       }
 
       function renderStages() {
@@ -1202,6 +1243,7 @@
         document.getElementById("failDate").value = todayISO();
         renderSchedule();
         renderProgress();
+        renderResources();
         renderStages();
         renderWeek();
         renderFailures();
