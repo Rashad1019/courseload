@@ -248,6 +248,12 @@
     }
     th { color: var(--blue); font-weight: 700; }
     .table-wrap { overflow-x: auto; }
+    #schedule table th:nth-child(n+2),
+    #schedule table td:nth-child(n+2) {
+      white-space: nowrap;
+      width: 1%;
+      padding-left: 14px;
+    }
 
     .stage {
       margin: 0;
@@ -354,6 +360,16 @@
     }
     .day strong { display: block; margin-bottom: 6px; color: var(--blue); }
     .hours-warn { color: var(--red); margin-top: 6px; }
+    .day .slot { color: var(--quiet); font-size: 0.98rem; margin: -2px 0 6px; }
+    .note {
+      margin: 14px 0 0;
+      padding: 10px 12px;
+      border: 3px solid var(--blue);
+      max-width: 68ch;
+    }
+    .note h3 { margin-bottom: 4px; }
+    .note p:last-child, .note ul:last-child { margin-bottom: 0; }
+    .subhead { margin-top: 18px; }
 
     .warn {
       margin-top: 10px;
@@ -461,7 +477,7 @@
     <section class="hero" id="overview">
       <h1>Learning base only. No posting until stage 6.</h1>
       <p class="lead">Here is the actual curriculum, in order, with a pass test per stage and no skipping.</p>
-      <p>Total: six to eight months at about an hour a day, a year if it slips. The order matters because you cannot attack what you cannot build, and you cannot measure what you cannot run.</p>
+      <p>Total: 31 weeks, Stage 0 starting Dec 28, 2026, with a completion target of the first week of August 2027, at about 11 hours a week fitted to your work schedule. The order matters because you cannot attack what you cannot build, and you cannot measure what you cannot run.</p>
       <p class="banner">No posting until stage 6. Finish the stage you are on. A later stage stays locked until the previous pass test is checked.</p>
       <div class="today" id="today">
         <h2 id="todayTitle">Today: Stage 0</h2>
@@ -469,9 +485,11 @@
       </div>
       <nav class="nav" aria-label="Page sections">
         <a href="#resources">Resources</a>
+        <a href="#your-week">Your week</a>
         <a href="#schedule">Schedule</a>
         <a href="#rhythm">Weekly rhythm</a>
         <a href="#rules">Rules</a>
+        <a href="#guards">Guard rules</a>
         <a href="#stages">Stages</a>
         <a href="#failure-log">Failure log</a>
         <a href="#backup">Backup</a>
@@ -481,64 +499,71 @@
     <section id="resources">
       <h2>Resources</h2>
       <p>Open the material for the stage you are on. The list below is the curriculum, in order. No new tools, books, or courses mid-stage.</p>
-      <div id="resourceList">
-        <h3>Stage 0, two weeks: machine and tooling</h3>
-        <ul class="resource-list">
-          <li><a href="https://automatetheboringstuff.com/">The first four chapters of Automate the Boring Stuff with Python (free online, Al Sweigart)</a></li>
-          <li><a href="https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository">The git basics in the official git book</a></li>
-        </ul>
-        <h3>Stage 1, six to eight weeks: Python that works</h3>
-        <ul class="resource-list">
-          <li><a href="https://automatetheboringstuff.com/">Rest of Automate the Boring Stuff</a></li>
-          <li><a href="https://nostarch.com/python-crash-course-3rd-edition">Python Crash Course for exercises</a></li>
-          <li><a href="https://docs.pytest.org/">Chapters on pytest in the Python docs / pytest documentation</a></li>
-          <li><a href="https://docs.python.org/3/howto/logging.html">Chapters on logging in the Python docs</a></li>
-        </ul>
-        <h3>Stage 2, three weeks: data and APIs</h3>
-        <ul class="resource-list">
-          <li><a href="https://requests.readthedocs.io/">The requests library docs</a></li>
-          <li><a href="https://www.oreilly.com/library/view/sql-for-data-analysis/9781492088776/">SQL for Data Analysis exercises</a></li>
-          <li><a href="https://mode.com/sql-tutorial/">The Mode SQL tutorial</a></li>
-        </ul>
-        <h3>Stage 3, four weeks: talking to models properly</h3>
-        <ul class="resource-list">
-          <li>Provider API docs for the model you use</li>
-          <li><a href="https://huggingface.co/learn/agents-course">The Hugging Face agents course, first half</a></li>
-        </ul>
-        <h3>Stage 4, four to five weeks: agent architecture</h3>
-        <ul class="resource-list">
-          <li><a href="https://modelcontextprotocol.io/specification">The MCP specification</a></li>
-          <li><a href="https://huggingface.co/learn/agents-course">The rest of the Hugging Face course</a></li>
-          <li><a href="https://www.oreilly.com/library/view/ai-engineering/9781098166298/">AI Engineering by Chip Huyen for the systems view</a></li>
-        </ul>
-        <h3>Stage 5, four weeks: adversarial</h3>
-        <ul class="resource-list">
-          <li><a href="https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/">OWASP Top 10 for LLM Applications</a></li>
-          <li><a href="https://portswigger.net/web-security">PortSwigger Web Security Academy labs for injection and auth</a></li>
-          <li>Two public bounty programs</li>
-        </ul>
-        <h3>Stage 6, four weeks: measurement</h3>
-        <ul class="resource-list">
-          <li><a href="https://www.openintro.org/book/os/">Statistics by OpenIntro (free)</a></li>
-          <li><a href="https://www.youtube.com/@statquest">StatQuest videos for the concepts</a></li>
-          <li><a href="https://www.oreilly.com/library/view/ai-engineering/9781098166298/">The eval chapters of AI Engineering</a></li>
-        </ul>
+      <div id="resourceList"></div>
+    </section>
+
+    <section id="your-week">
+      <h2>Your week</h2>
+      <p class="lead">Fitting it to your actual week, protecting sleep, and putting the heavy work where your energy is free.</p>
+      <p class="muted">Work hours: Monday to Thursday, 8:15 AM to 5:30 PM. Friday, 8:30 AM to 1:30 PM.</p>
+      <h3 class="subhead">The week</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Day</th><th>Block</th><th>What</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Day">Mon to Thu</td>
+              <td data-label="Block">7:00 to 7:45 pm</td>
+              <td data-label="What">45 min: theory reading, typing drills, small exercises</td>
+            </tr>
+            <tr>
+              <td data-label="Day">Friday</td>
+              <td data-label="Block">2:30 to 6:00 pm, with one 15 min break</td>
+              <td data-label="What">3 hours: the week's build. Deep work, laptop, phone off</td>
+            </tr>
+            <tr>
+              <td data-label="Day">Saturday</td>
+              <td data-label="Block">9:00 to 1:00 pm, with one break</td>
+              <td data-label="What">4 hours: continued build, then the stage exercise</td>
+            </tr>
+            <tr>
+              <td data-label="Day">Sunday</td>
+              <td data-label="Block">4:00 to 5:30 pm</td>
+              <td data-label="What">Review: reread the week's code, tidy the failure log, set next week</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:12px">That is about 11 hours a week. Bed by 10:30 on work nights, so the evening block ends with margin.</p>
+      <p><strong>Coffee goes before the block, never after 2 pm</strong> on work nights, or the 6:15 wake gets wrecked.</p>
+      <h3 class="subhead">Why it is shaped this way</h3>
+      <ul>
+        <li><strong>Weekdays are for input, not building.</strong> 45 minutes after a nine-hour day is enough for reading and reps, not enough for architecture. Trying to build Monday night is where people quit.</li>
+        <li><strong>Friday afternoon is the best asset you own.</strong> You finish at 1:30, so it is the earliest and freshest free block of the week. It carries the build.</li>
+        <li><strong>Saturday is the long block.</strong> One or two sits of real work, which is where the competence forms.</li>
+        <li><strong>Sunday is short and administrative.</strong> It closes the loop and stops Monday arriving blind.</li>
+      </ul>
+      <div class="note">
+        <h3>This week only</h3>
+        <p>Move the Thursday 45 minute slot to the failure log setup, since Stage 0 starts Monday. Create a text file, one line per error you hit, no formatting.</p>
       </div>
     </section>
 
     <section id="schedule">
       <h2>Schedule calculator</h2>
-      <p class="muted">Pick a start date. Target ranges use each stage’s stated duration. Stage 1 shows both the six-week and eight-week ends. The two-week maths block is nested in the last two weeks of Stage 1, not a separate block. Stage 4 uses four to five weeks.</p>
+      <p class="muted">Your calendar starts Monday, Dec 28, 2026. The math block sits between Stage 0 and Stage 1, folded into the 45 minute slots. Change the start date and every block moves with it, keeping these lengths: 2, 2, 7, 3, 4, 5, 4 and 4 weeks, 31 weeks in all.</p>
       <div class="row">
         <div>
           <label for="startDate">Start date</label>
           <input type="date" id="startDate">
         </div>
-        <div>
-          <label for="pace">Pace for current stage by calendar</label>
+        <div hidden>
+          <label for="pace">Pace</label>
           <select id="pace">
-            <option value="min">On track (shortest stated durations)</option>
-            <option value="max">Upper bound (longest stated durations)</option>
+            <option value="min">Planned calendar</option>
+            <option value="max">Planned calendar</option>
           </select>
         </div>
       </div>
@@ -556,11 +581,16 @@
           <tbody id="scheduleBody"></tbody>
         </table>
       </div>
+      <p style="margin-top:12px"><strong>Completion target: first week of August 2027.</strong></p>
+      <div class="note">
+        <h3>Reality check on the calendar</h3>
+        <p>Nine months is long and you will resent it near Mar and Apr. The compensation is that each stage has a pass test, so progress is legible instead of a mood. If a stage takes double the time, add weeks to that stage, never cut the pass test.</p>
+      </div>
     </section>
 
     <section id="rhythm">
       <h2>Weekly rhythm</h2>
-      <p>One and a half hours max a day, six days. Beyond that you will quit, and discarded effort is worse than short effort. Sunday is the rest day.</p>
+      <p>Tick each block when you do it. Monday to Thursday, 7:00 to 7:45 pm (45 min). Friday, 2:30 to 6:00 pm (3 hours). Saturday, 9:00 am to 1:00 pm (4 hours). Sunday, 4:00 to 5:30 pm (review). About 11 hours a week.</p>
       <p class="faint" id="weekLabel"></p>
       <div class="days" id="weekDays"></div>
       <div class="block">
@@ -593,6 +623,19 @@
       </ul>
     </section>
 
+    <section id="guards">
+      <h2>Guard rules</h2>
+      <ul>
+        <li><strong>A dead weekday costs 45 minutes, recoverable. A dead Saturday costs the week.</strong> Protect Saturday above everything, including social plans.</li>
+        <li><strong>Two missed Fridays in a row and the schedule is wrong, not you.</strong> Rewrite that block shorter rather than abandoning the plan.</li>
+        <li><strong>The Friday and Saturday blocks are laptop only.</strong> No phone-based build, it slows you and splits attention.</li>
+        <li><strong>No bots, dossiers, or side projects during Stage 1.</strong> They are the known comfort and they will eat the base.</li>
+        <li><strong>Missed two weeks in a row means restart the current stage</strong>, not skip forward.</li>
+        <li><strong>Log every error and how you fixed it.</strong> It is the raw material for stage 5.</li>
+        <li><strong>One full rest day per week minimum.</strong> Saturday evening and Sunday morning stay clear.</li>
+      </ul>
+    </section>
+
     <section id="stages">
       <h2>Curriculum stages</h2>
       <p class="muted">Check topics and resources as you finish them. Each stage’s pass test unlocks the next stage. You type every line. Agents may explain; they may not write.</p>
@@ -609,7 +652,7 @@
             <select id="failStage" required>
               <option value="0">Stage 0</option>
               <option value="1">Stage 1</option>
-              <option value="maths">Maths (end of Stage 1)</option>
+              <option value="maths">Math block (Jan 11 to Jan 24)</option>
               <option value="2">Stage 2</option>
               <option value="3">Stage 3</option>
               <option value="4">Stage 4</option>
@@ -668,12 +711,26 @@
 
       var STORAGE_KEY = "courseload.v1";
       var DAYS = [
-        { id: "mon", label: "Monday" },
-        { id: "tue", label: "Tuesday" },
-        { id: "wed", label: "Wednesday" },
-        { id: "thu", label: "Thursday" },
-        { id: "fri", label: "Friday" },
-        { id: "sat", label: "Saturday" }
+        { id: "mon", label: "Monday", slot: "7:00 to 7:45 pm", task: "45 min: theory reading, typing drills, small exercises", planned: 0.75 },
+        { id: "tue", label: "Tuesday", slot: "7:00 to 7:45 pm", task: "45 min: theory reading, typing drills, small exercises", planned: 0.75 },
+        { id: "wed", label: "Wednesday", slot: "7:00 to 7:45 pm", task: "45 min: theory reading, typing drills, small exercises", planned: 0.75 },
+        { id: "thu", label: "Thursday", slot: "7:00 to 7:45 pm", task: "45 min: theory reading, typing drills, small exercises", planned: 0.75 },
+        { id: "fri", label: "Friday", slot: "2:30 to 6:00 pm", task: "3 hours: the week's build. Deep work, laptop, phone off", planned: 3 },
+        { id: "sat", label: "Saturday", slot: "9:00 am to 1:00 pm", task: "4 hours: continued build, then the stage exercise", planned: 4 },
+        { id: "sun", label: "Sunday", slot: "4:00 to 5:30 pm", task: "Review: reread the week's code, tidy the failure log, set next week", planned: 1.5 }
+      ];
+
+      var DEFAULT_START = "2026-12-28";
+
+      var PLAN = [
+        { id: "0", label: "Stage 0: machine and tooling", duration: "2 weeks", weeks: 2 },
+        { id: "maths", label: "Math block: means, variance, significance, sample size only. Folded into the 45 minute slots.", duration: "2 weeks", weeks: 2 },
+        { id: "1", label: "Stage 1: Python that works", duration: "7 weeks", weeks: 7 },
+        { id: "2", label: "Stage 2: data and APIs", duration: "3 weeks", weeks: 3 },
+        { id: "3", label: "Stage 3: talking to models properly", duration: "4 weeks", weeks: 4 },
+        { id: "4", label: "Stage 4: agent architecture", duration: "5 weeks", weeks: 5 },
+        { id: "5", label: "Stage 5: adversarial", duration: "4 weeks", weeks: 4 },
+        { id: "6", label: "Stage 6: measurement", duration: "4 weeks", weeks: 4 }
       ];
 
       var STAGES = [
@@ -731,7 +788,7 @@
           passTest: "A script that reads a CSV, validates required columns, skips bad rows, writes both a clean file and an errors file, logs each rejection, and exits nonzero when the bad-row share is too high. Then a pytest file that proves it.",
           maths: {
             title: "The maths you actually need",
-            prose: "No degree maths. Means, variance, distribution, significance, sample size. Learn only what is needed to say whether a number is trustworthy. Two weeks at the end of stage 1, not a separate block.",
+            prose: "No degree maths. Means, variance, distribution, significance, sample size. Learn only what is needed to say whether a number is trustworthy. On your calendar this is its own two-week block between Stage 0 and Stage 1 (Jan 11 to Jan 24 from a Dec 28 start), folded into the 45 minute slots: means, variance, significance, sample size only.",
             items: [
               { id: "math-means", text: "Means" },
               { id: "math-variance", text: "Variance" },
@@ -935,7 +992,7 @@
 
       function defaultState() {
         return {
-          startDate: todayISO(),
+          startDate: DEFAULT_START,
           pace: "min",
           checks: {},
           week: emptyWeek(isoWeekKey(new Date())),
@@ -1011,67 +1068,41 @@
       }
 
       function computeSchedule() {
-        var start = parseISODate(state.startDate);
-        var cursorMin = start;
-        var cursorMax = start;
+        var start = parseISODate(state.startDate || DEFAULT_START);
+        var cursor = start;
         var rows = [];
-        STAGES.forEach(function (stage) {
-          var startMin = cursorMin;
-          var startMax = cursorMax;
-          var endMin = addDays(addWeeks(startMin, stage.minWeeks), -1);
-          var endMax = addDays(addWeeks(startMax, stage.maxWeeks), -1);
-          var row = {
-            id: stage.id,
-            label: stage.title,
-            duration: stage.durationLabel,
-            startMin: startMin,
-            startMax: startMax,
-            endMin: endMin,
-            endMax: endMax
-          };
-          rows.push(row);
-          if (stage.maths) {
-            rows.push({
-              id: "maths",
-              label: "Maths, nested at the end of Stage 1",
-              duration: "two weeks",
-              startMin: addDays(endMin, -13),
-              startMax: addDays(endMax, -13),
-              endMin: endMin,
-              endMax: endMax,
-              nested: true
-            });
-          }
-          cursorMin = addDays(endMin, 1);
-          cursorMax = addDays(endMax, 1);
+        PLAN.forEach(function (block) {
+          var blockStart = cursor;
+          var blockEnd = addDays(addWeeks(blockStart, block.weeks), -1);
+          rows.push({
+            id: block.id,
+            label: block.label,
+            duration: block.duration,
+            startMin: blockStart,
+            startMax: blockStart,
+            endMin: blockEnd,
+            endMax: blockEnd
+          });
+          cursor = addDays(blockEnd, 1);
         });
         return {
           rows: rows,
           overallStart: start,
-          overallEndMin: addDays(cursorMin, -1),
-          overallEndMax: addDays(cursorMax, -1)
+          overallEndMin: addDays(cursor, -1),
+          overallEndMax: addDays(cursor, -1)
         };
       }
 
       function calendarStage(schedule) {
         var today = parseISODate(todayISO());
-        var pace = state.pace === "max" ? "Max" : "Min";
         if (today < schedule.overallStart) return "Not started";
-        for (var i = 0; i < STAGES.length; i++) {
-          var row = schedule.rows.filter(function (r) { return r.id === STAGES[i].id; })[0];
-          var start = row["start" + pace];
-          var end = row["end" + pace];
-          if (today >= start && today <= end) {
-            if (STAGES[i].id === "1") {
-              var maths = schedule.rows.filter(function (r) { return r.id === "maths"; })[0];
-              if (today >= maths["start" + pace] && today <= maths["end" + pace]) {
-                return "Stage 1 · maths block";
-              }
-            }
-            return "Stage " + STAGES[i].id;
+        for (var i = 0; i < schedule.rows.length; i++) {
+          var row = schedule.rows[i];
+          if (today >= row.startMin && today <= row.endMin) {
+            return row.id === "maths" ? "Math block" : "Stage " + row.id;
           }
         }
-        if (today > schedule["overallEnd" + pace]) return "Past target end";
+        if (today > schedule.overallEndMin) return "Past target end";
         return "Stage " + STAGES[firstIncompleteStageIndex()].id;
       }
 
@@ -1110,8 +1141,7 @@
         }).join("");
         document.getElementById("scheduleSummary").textContent =
           "Overall target: " + formatDate(schedule.overallStart) + " to " + formatDate(schedule.overallEndMin) +
-          " on the shortest stated durations, or " + formatDate(schedule.overallEndMax) +
-          " on the longest. Calendar current block: " + calendarStage(schedule) + ".";
+          " (31 weeks). Calendar current block: " + calendarStage(schedule) + ".";
       }
 
       function renderProgress() {
@@ -1234,15 +1264,16 @@
           return d;
         })();
         document.getElementById("weekLabel").textContent =
-          "This week: " + state.week.key + ", " + formatDate(monday) + " to " + formatDate(addDays(monday, 5)) + " (Monday to Saturday). Hours above 1.5 are flagged.";
+          "This week: " + state.week.key + ", " + formatDate(monday) + " to " + formatDate(addDays(monday, 6)) + " (Monday to Sunday). About 11 hours planned.";
         document.getElementById("weekDays").innerHTML = DAYS.map(function (d) {
           var checked = state.week.days[d.id] ? " checked" : "";
           var hours = state.week.hours[d.id] == null ? "" : state.week.hours[d.id];
-          var warn = Number(hours) > 1.5 ? '<div class="hours-warn">Over 1.5 hours. The daily max is one and a half hours.</div>' : "";
+          var warn = Number(hours) > d.planned ? '<div class="hours-warn">Over the planned ' + d.planned + ' hours for this block.</div>' : "";
           return (
             '<div class="day">' +
               "<strong>" + d.label + "</strong>" +
-              '<label class="check"><input type="checkbox" data-day="' + d.id + '"' + checked + "><span>Studied today</span></label>" +
+              '<div class="slot">' + escapeHtml(d.slot) + ". " + escapeHtml(d.task) + "</div>" +
+              '<label class="check"><input type="checkbox" data-day="' + d.id + '"' + checked + "><span>Did this block</span></label>" +
               '<label for="hours-' + d.id + '">Hours</label>' +
               '<input type="number" min="0" max="8" step="0.25" id="hours-' + d.id + '" data-hours="' + d.id + '" value="' + escapeHtml(hours) + '">' +
               warn +
@@ -1257,7 +1288,7 @@
       }
 
       function stageName(id) {
-        if (id === "maths") return "Maths (end of Stage 1)";
+        if (id === "maths") return "Math block";
         return "Stage " + id;
       }
 
@@ -1292,7 +1323,7 @@
       }
 
       document.getElementById("startDate").addEventListener("change", function (e) {
-        state.startDate = e.target.value || todayISO();
+        state.startDate = e.target.value || DEFAULT_START;
         saveState();
         renderSchedule();
       });
