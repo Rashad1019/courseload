@@ -990,12 +990,23 @@
         return { key: key, days: days, hours: hours, reread: false };
       }
 
+      function applyLoggedBlocks(week) {
+        if (!week || week.key !== "2026-W53") return week;
+        if (!week.days) week.days = {};
+        if (!week.hours) week.hours = {};
+        if (!week.days.mon && (week.hours.mon === "" || week.hours.mon == null)) {
+          week.days.mon = true;
+          week.hours.mon = "0.75";
+        }
+        return week;
+      }
+
       function defaultState() {
         return {
           startDate: DEFAULT_START,
           pace: "min",
           checks: {},
-          week: emptyWeek(isoWeekKey(new Date())),
+          week: applyLoggedBlocks(emptyWeek(isoWeekKey(new Date()))),
           weekHistory: {},
           resetsUsed: 0,
           failures: []
@@ -1026,6 +1037,7 @@
             if (typeof base.week.days[d.id] !== "boolean") base.week.days[d.id] = false;
             if (base.week.hours[d.id] == null) base.week.hours[d.id] = "";
           });
+          applyLoggedBlocks(base.week);
           return base;
         } catch (err) {
           return defaultState();
