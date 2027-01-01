@@ -1002,6 +1002,10 @@
           week.days.tue = true;
           week.hours.tue = "1";
         }
+        if (!week.days.wed && (week.hours.wed === "" || week.hours.wed == null)) {
+          week.days.wed = true;
+          week.hours.wed = "0.75";
+        }
         return week;
       }
 
